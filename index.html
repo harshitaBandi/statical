@@ -654,9 +654,10 @@ const KEY = "dnn-exam-v1";
 let state = null;
 try { state = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
 if (!state) {
-  state = { end: Date.now() + DURATION, current: 0, answers: QUESTIONS.map(() => ""), marked: QUESTIONS.map(() => false), submitted: false };
-} else if (state.end - Date.now() > DURATION) {
+  state = { end: Date.now() + DURATION, extended: false, current: 0, answers: QUESTIONS.map(() => ""), marked: QUESTIONS.map(() => false), submitted: false };
+} else {
   state.end = Date.now() + DURATION;
+  state.extended = false;
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
